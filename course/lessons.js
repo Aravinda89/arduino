@@ -142,7 +142,7 @@ const LESSONS = [
  trap:'Strange dates, or a clock that stands still? Put a CR1225 coin cell in the holder. The chip needs it to run properly.',
  go:['Print “Good morning” or “Good night”.','Turn the built-in LED on between two times you choose.','Add the 16x2 LCD with a second cable: red to IOREF, black to the other GND, yellow to SCL, white to SDA.'],
  q:'Why must you upload twice?',a:'The first upload sets the clock. If that code stayed in, every restart would set it back to the moment you compiled.'},
-{id:'u5',s:'U5_BareMetal',lv:'uno',t:'Bare metal',
+{id:'u5',s:'U5_BareMetal',lv:'uno',real:1,t:'Bare metal',
  idea:'Every helper you use ends up changing bits inside the chip. Here you change them yourself. You race <code>digitalWrite</code> against direct control, then make a hardware timer blink the LED with no help from your loop.',
  see:'Two times in the Serial Monitor, one far smaller. Then a steady blink while the loop is asleep.',
  trap:'These names exist only on the Uno’s chip. They won’t compile for the Wio Terminal.',

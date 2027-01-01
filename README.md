@@ -4,6 +4,8 @@
 
 No internet? Download the repo and open `course/index.html` in your browser.
 
+**No board with you?** The course has a [simulator](https://aravinda89.github.io/arduino/course/#practice): a virtual Wio Terminal and Uno that run the sketches in your browser. It also has 13 practice challenges that check your code. Lessons 20 to 22 (Wi-Fi) and Uno 5 need the real board.
+
 | Folder | What's inside |
 | --- | --- |
 | `sketches/L01` to `L22` | The main lessons, for the Wio Terminal |
@@ -26,3 +28,7 @@ Lessons 20 to 22 read your Wi-Fi details from a file called `arduino_secrets.h` 
 ## Changing a sketch
 
 To show your changed sketch on the page, run `node course/build.mjs`.
+
+## Changing the simulator
+
+`course/sim-engine.js` reads and runs the code, `course/sim-board.js` is the virtual hardware, and `course/drills.js` holds the challenges. After a change, run `node course/test.mjs`. It runs every sketch and challenge and checks what they do.

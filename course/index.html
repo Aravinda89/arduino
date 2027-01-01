@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arduino mastery course</title>
-<meta name="claude:search" content="A hands-on Arduino course for the Seeed Wio Terminal, the 40-module Grove Creator Kit and an Arduino Uno. Five levels and a Uno side trip with 26 short lessons, 9 fun projects and a capstone, each with wiring, code to copy, challenges and a check question. Ticks stay in the browser. Blue and white with yellow accents and a drawing of the board. Also: Arduino tutorial, electronics for beginners, maker course.">
+<meta name="claude:search" content="A hands-on Arduino course for the Seeed Wio Terminal, the 40-module Grove Creator Kit and an Arduino Uno. Five levels and a Uno side trip with 26 short lessons, 9 fun projects and a capstone, each with wiring, code to copy, challenges and a check question. A built-in simulator runs the code on a virtual board, with 13 practice challenges that check themselves. Ticks stay in the browser. Blue and white with yellow accents and a drawing of the board. Also: Arduino tutorial, electronics for beginners, maker course.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#11161b);--ink:light-dark(#14202b,#e8edf1);--soft:light-dark(#eaf2f9,#1b242d);--line:light-dark(#c9d8e6,#33414e);--dim:light-dark(#4a5b6a,#a5b3bf);--blue:light-dark(#0b5fa5,#0a4677);--link:light-dark(#0b5fa5,#7cc0f5);--wire:#ffd400;--bad:light-dark(#b3261e,#ff9a8f);--code:light-dark(#0f2538,#0a1118)}
@@ -32,7 +32,7 @@ nav a{flex:none;padding:12px;min-height:44px;text-decoration:none;font-weight:60
 .kinds button[aria-pressed=true]{background:var(--wire);color:#14202b;border-color:var(--wire)}
 .kinds b{font-size:24px;font-family:"Barlow Semi Condensed"}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px}
-.three h3{margin-bottom:6px}
+.three h3{margin-bottom:6px}.sbtn{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:16px;padding:8px 14px}
 ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:18px;max-width:80ch}
 ol.steps li{counter-increment:s;padding-left:52px;position:relative}
 ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center}
@@ -60,13 +60,34 @@ pre .c{color:#8fb0c9}pre .k{color:#7cd0ff}pre .s{color:#b9e58a}pre .n{color:#ffd
 .ticks{display:grid;gap:4px}.ticks label{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:500;cursor:pointer}
 .ticks input{width:24px;height:24px;flex:none;accent-color:#0b5fa5}
 .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.say{flex:1 1 260px;font-weight:600;overflow-wrap:anywhere}.say.bad{color:var(--bad)}.say.good{color:var(--link)}.dim{color:var(--dim)}
+.sim{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 32px;align-items:start}.bench,.side{display:grid;gap:16px}
+.wio{background:#f3f5f6;color:#14202b;border:2px solid #cfd6db;border-radius:22px;padding:0 14px 10px}.wio button{color:#14202b;touch-action:none}
+.tops{display:flex;gap:14px;padding-left:22px;margin-bottom:10px}.tops button{min-width:58px;justify-content:center;background:#c3cbd1;border:0;border-radius:0 0 10px 10px;padding:8px}
+.face{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:12px;align-items:end}.face canvas{width:100%;height:auto;display:block;border-radius:8px;background:#000}
+.five{display:grid;grid-template-columns:repeat(3,44px);grid-template-areas:". u ." "l p r" ". d ."}.five button{width:44px;height:44px;padding:0;justify-content:center;border:0;background:#c3cbd1;border-radius:8px;font-size:15px}.five .k-press{background:#1677c9;color:#fff;border-radius:50%}
+.k-up{grid-area:u}.k-left{grid-area:l}.k-press{grid-area:p}.k-right{grid-area:r}.k-down{grid-area:d}
+.sim button.down,.wio button.down,.five .k-press.down{background:var(--wire);color:#14202b}.sim [data-key],.hold{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;font-size:15px}.uno svg{width:100%;height:auto;display:block;max-width:520px}
+.lamp{--on:0;--c:255,60,48;display:inline-block;width:30px;height:30px;border-radius:50%;border:2px solid #8a949c;flex:none;background:rgba(var(--c),var(--on));box-shadow:0 0 calc(var(--on)*18px) rgba(var(--c),.9)}.lamp.blue,.lamp.amber{width:16px;height:16px;vertical-align:-2px}.lamp.blue{--c:20,110,255}.lamp.amber{--c:255,160,0}
+.results:empty,.mods:empty{display:none}.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-items:start}.mod{border:2px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.modhead{flex:1 1 100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;font-weight:600}
+.mod select,.serial input{font:500 16px Barlow,sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;max-width:100%}
+.ctl{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.ctl input{order:1;grid-column:1/-1;width:100%;min-height:36px;accent-color:#0b5fa5}.leds{display:flex;flex-wrap:wrap;gap:5px}.leds i{width:19px;height:19px;border-radius:4px;border:1px solid var(--line)}
+pre.lcd16{background:#1747c8;color:#fff;font-size:16px;line-height:1.5;border-radius:6px;padding:10px 12px;min-height:68px}
+.serial>pre,.cardbox>pre{height:150px;overflow:auto;white-space:pre-wrap}.cardbox>pre{height:110px}.serial form{display:flex;gap:8px;padding:8px;border-top:1px solid #ffffff22}.serial input{flex:1;background:#ffffff14;color:#fff;border-color:#ffffff40}.serial input::placeholder{color:#b9cbd8}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.tabs button{color:#e8f2fa;padding:6px 10px}.tabs button[aria-pressed=true]{background:#ffffff22}.side .file header>div:last-child{display:flex;flex-wrap:wrap;justify-content:end}
+.ed{--lh:22px;--fs:14px;display:flex;overflow:auto;max-height:max(420px,72vh)}.ed pre,.ed textarea{font:var(--fs)/var(--lh) "JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;padding:14px 16px 14px 10px;tab-size:2;white-space:pre;letter-spacing:0}
+.ed .nums{position:sticky;left:0;z-index:1;flex:none;text-align:right;color:#8fb0c9;background:var(--code);padding:14px 6px 14px 12px;overflow:visible;user-select:none}.pad{position:relative;flex:1 0 auto}.pad pre{overflow:visible;min-width:100%;width:max-content}.pad code{font:inherit;overflow-wrap:normal}
+.pad textarea{position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;resize:none;overflow:hidden;background:none;color:transparent;caret-color:#fff;outline:0}.pad textarea::selection{background:#4b8fd066;color:transparent}.file:has(textarea:focus-visible){outline:3px solid var(--wire);outline-offset:2px}
+.pad.err::before{content:"";position:absolute;left:0;right:0;top:calc(14px + (var(--l) - 1)*var(--lh));height:var(--lh);background:#ff4d3d55}
+.results:not(:empty){list-style:none;margin:0;padding:0;display:grid}.results li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.results em{font-style:normal;font-weight:600}.results .no b,.results .no em{color:var(--bad)}.results .yes b,.results .yes em{color:var(--link)}
 [hidden]{display:none!important}
-@media(max-width:860px){.hero,.lesson,.level{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}.kinds button{padding:8px 10px;font-size:16px}}
+@media(max-width:860px){.ed{--lh:24px;--fs:16px}.drill .side{order:-1}.drill .ed{max-height:60vh}.hero,.lesson,.level,.sim{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.face{grid-template-columns:minmax(0,1fr)}.five{justify-self:end}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}.kinds button{padding:8px 10px;font-size:16px}}
 </style>
 </head>
 <body>
-<nav aria-label="Course"><div class="scroll"><a href="#top">Home</a><a href="#setup">Set up</a><a href="#path">Lessons</a><a href="#modules">Your 40 modules</a><a href="#stuck">Stuck?</a></div></nav>
+<nav aria-label="Course"><div class="scroll"><a href="#top">Home</a><a href="#setup">Set up</a><a href="#path">Lessons</a><a href="#practice">Simulator</a><a href="#modules">Your 40 modules</a><a href="#stuck">Stuck?</a></div></nav>
 
 <main id="home">
 <section class="band blue" id="top"><div class="in hero">
@@ -75,7 +96,7 @@ pre .c{color:#8fb0c9}pre .k{color:#7cd0ff}pre .s{color:#b9e58a}pre .n{color:#ffd
   <p>Your kit has 40 modules but only six kinds. Learn the six and you can use them all. Tap a kind to see how it connects.</p>
   <div class="kinds" id="kinds"></div>
   <div><div class="bar" role="img" id="bar"><i></i></div><p id="barText" style="margin-top:6px"></p></div>
-  <div><a class="btn" id="resume" href="#l1">Start lesson 1</a></div>
+  <div class="pn" style="justify-content:start"><a class="btn" id="resume" href="#l1">Start lesson 1</a><a class="btn" style="background:none;color:#fff;border-color:#fff" href="#practice">Practise without the board</a></div>
  </div>
  <div id="heroBoard"></div>
 </div></section>
@@ -113,13 +134,20 @@ pre .c{color:#8fb0c9}pre .k{color:#7cd0ff}pre .s{color:#b9e58a}pre .n{color:#ffd
 
 <section class="band" id="path"><div class="in"><h2>From first blink to finished product</h2><p>Each lesson has three dots, one for each pass. Yellow rows are fun projects, made from what you just learned.</p><div id="levels"></div></div></section>
 
-<section class="band soft" id="modules"><div class="in"><h2>What to do with every module</h2>
+<section class="band soft" id="practice"><div class="in"><h2>Practise in the simulator</h2>
+ <p>No board on the table? A virtual Wio Terminal and Uno run your code right here. Press the buttons, turn the knob, wave at the sensor, and change the code as you go. Nothing can break.</p>
+ <div class="level"><div><h3>Practice challenges</h3><p>Write or fix the code, then press “Check my code”. Each one tests what you learned in a lesson. <span id="solved"></span></p></div><div class="rows" id="drills"></div></div>
+ <div class="level"><div><h3>Run any lesson</h3><p>Every lesson and project that doesn’t need Wi-Fi opens in the simulator with its code ready to change.</p></div><div class="filters" id="sims"></div></div>
+ <p class="dim">The simulator is for practising code. Its sensors are perfect and real ones aren’t, so finish each lesson on your real board.</p>
+</div></section>
+
+<section class="band" id="modules"><div class="in"><h2>What to do with every module</h2>
  <p>Ten of these want about 5 V, so use them on the Uno. On the Wio Terminal’s 3.3 V ports they can’t do any harm, but they may be weak or not respond.</p>
  <div class="filters" id="filters"></div>
  <table class="stack"><thead><tr><th>Module</th><th>Kind</th><th>Board</th><th>Use it in</th></tr></thead><tbody id="mods"></tbody></table>
 </div></section>
 
-<section class="band" id="stuck"><div class="in"><h2>Stuck? Do these in order</h2>
+<section class="band soft" id="stuck"><div class="in"><h2>Stuck? Do these in order</h2>
  <ol class="steps">
   <li><p><b>Read the first red line</b>, not the last. It names the file and line number. The mistake is often one line above.</p></li>
   <li><p><b>Unplug everything and upload lesson 1.</b> If it blinks, your board, cable and PC are fine.</p></li>
@@ -141,9 +169,14 @@ pre .c{color:#8fb0c9}pre .k{color:#7cd0ff}pre .s{color:#b9e58a}pre .n{color:#ffd
 </main>
 
 <main id="lesson" hidden></main>
+<main id="sim" hidden></main>
 
 <script src="sketches.js"></script>
 <script src="lessons.js"></script>
+<script src="sim-engine.js"></script>
+<script src="sim-board.js"></script>
+<script src="drills.js"></script>
+<script src="sim-page.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), KEY='wio-course-v1';
@@ -153,6 +186,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch{}};
 const ticksOf=l=>l.ticks||(l.fun?['I built it and played with it','I made it my own']:['I ran it and can explain every line','I changed it: all three challenges','I rebuilt it from an empty sketch, without looking']);
 const got=l=>ticksOf(l).filter((_,i)=>done[l.id+'.'+i]).length;
 const full=l=>got(l)===ticksOf(l).length;
+const simOk=l=>!l.wifi&&!l.real, solved=d=>!!done[d.id+'.0'];
 const label=l=>l.uno||l.lv==='uno'?'Uno '+l.id.slice(1):l.cap?'Capstone':(l.fun?'Fun project ':'Lesson ')+l.id.slice(1);
 
 // The board, drawn from the front. left/right are module names or ''.
@@ -184,7 +218,7 @@ function unoBoard(mod,wires){
   return `<svg viewBox="0 0 560 450" role="img" aria-label="Arduino Uno from above. ${mod?esc(mod)+': '+wires.map(w=>w[0]+' to '+w[1]).join(', '):'Nothing plugged in'}." font-family="Barlow,sans-serif">
   <rect x="64" y="34" width="434" height="244" rx="14" fill="#0003"/><path d="M72 26h408l12 12v196l-12 14v10a12 12 0 0 1-12 12H72a12 12 0 0 1-12-12V38a12 12 0 0 1 12-12" fill="#00878f"/>
   <rect x="30" y="62" width="92" height="66" rx="4" fill="#c3cbd1"/><rect x="30" y="62" width="92" height="14" rx="4" fill="#e3e8eb"/><rect x="44" y="206" width="78" height="48" rx="5" fill="#1b2023"/>
-  <rect x="262" y="186" width="196" height="36" rx="3" fill="#1b2023"/><circle cx="274" cy="204" r="4" fill="#48525a"/><text x="150" y="150" fill="#fff" font-size="34" font-weight="700" font-family="Barlow Semi Condensed,Barlow,sans-serif">UNO</text>
+  <rect x="262" y="186" width="196" height="36" rx="3" fill="#1b2023"/><circle cx="274" cy="204" r="4" fill="#48525a"/><text x="150" y="150" fill="#fff" font-size="34" font-weight="700" font-family="Barlow Semi Condensed,Barlow,sans-serif">UNO</text><circle cx="150" cy="180" r="6" fill="#e9f1f3"/><text x="164" y="185" fill="#fff" font-size="14" font-weight="600">L (pin 13)</text>
   ${row(top,176,48)}${row(low,240,252)}${wires.map(line).join('')}
   ${wires.map((w,i)=>{const[x,y]=at(w[1]);return`<text x="${x}" y="${y<100?76+(i%2)*17:238-(i%2)*0}" text-anchor="middle" fill="#fff" stroke="#00656b" stroke-width="4" paint-order="stroke" font-size="14" font-weight="600" ${y<100?'':`dx="${w[1]==='5V'?-5:w[1]==='GND'?7:w[1]==='A0'||w[1]==='A4'?-3:3}"`}>${w[1]}</text>`}).join('')}
   ${mod?`<rect x="162" y="376" width="236" height="62" rx="9" fill="#1f86d8" stroke="#bfe0fa" stroke-width="2"/><text x="280" y="415" text-anchor="middle" fill="#fff" font-size="18" font-weight="600">${esc(mod)}</text>`:''}
@@ -212,6 +246,26 @@ function progress(){
     return `<a href="#${l.id}" class="${l.fun||l.cap?'fun':''}"><span>${l.cap?'':l.fun?'Fun: ':(l.lv==='uno'?label(l):l.id.slice(1))+'. '}${esc(l.t)}<small>${esc(need)}</small></span><span class="dots" role="img" aria-label="${got(l)} of ${ticksOf(l).length} done">${ticksOf(l).map((_,i)=>`<i class="${done[l.id+'.'+i]?'on':''}"></i>`).join('')}</span></a>`}).join('')}</div></div>`).join('');
 }
 
+function practice(){
+  const n=DRILLS.filter(solved).length;
+  $('solved').textContent=n?`${n} of ${DRILLS.length} solved.`:'';
+  $('drills').innerHTML=DRILLS.map((d,i)=>{const l=LESSONS.find(x=>x.id===d.after);return `<a href="#${d.id}"><span>${i+1}. ${esc(d.t)}<small>After ${esc(label(l).replace(/^L/,'l'))}: ${esc(l.t.toLowerCase())}</small></span><span class="dots" role="img" aria-label="${solved(d)?'Solved':'Not solved yet'}"><i class="${solved(d)?'on':''}"></i></span></a>`}).join('');
+  $('sims').innerHTML=LESSONS.filter(simOk).map(l=>`<a class="btn sbtn" href="#sim-${l.id}">${esc(l.cap?'Desk station':l.t)}</a>`).join('');
+}
+
+// Opens the simulator for a lesson or a practice challenge.
+const PIN={A0:14,A1:15,A2:16,A3:17,A4:18,A5:19};
+function simulate(l,d){
+  const x=d||l, uno=d?d.board==='uno':l.lv==='uno', own=LESSONS.find(z=>z.id===(d?d.after:l.id)), part=(n,side)=>{if(!n)return'none';if(side==='left')return'lcd';if(/LED$/.test(n))return'led';return Object.entries(SimBoard.MODULES).find(([,m])=>m.n===n)[0]};
+  const pins=uno&&own.uno?Object.fromEntries(own.uno.filter(w=>w[0]==='Yellow'||w[0]==='White').map(w=>[w[0]==='Yellow'?'y':'w',PIN[w[1]]??+w[1]])):undefined, i=DRILLS.indexOf(d), next=DRILLS[i+1];
+  const plugged=!uno||!d||d.right;
+  SimPage.open($('sim'),{id:d?d.id:'sim-'+l.id,title:x.t,over:d?`Practice challenge ${i+1} of ${DRILLS.length}`:`Simulator, ${label(l).replace(/^[LFC]/,c=>c.toLowerCase())}`,intro:d?esc(d.task):l.see,
+    main:d?PRACTICE.FILE:l.s+'.ino',files:d?{[PRACTICE.FILE]:d.start}:SKETCHES[l.s],board:uno?'uno':'wio',
+    left:d?d.left||'none':part(uno?'':l.left,'left'),right:d?d.right||'none':part(uno?l.mod:l.right),wires:d?d.wires:pins,drawing:uno?unoBoard(plugged?own.mod:'',plugged?own.uno||[]:[]):'',
+    free:!d,drill:d,colour,copy,solved(){done[d.id+'.0']=1;save()},
+    links:{after:`<a href="#${own.id}">${d?'Look back at':'Back to'} ${label(own).replace(/^[LFC]/,c=>c.toLowerCase())}: ${esc(own.t.toLowerCase())}</a> · <a href="#practice">All practice</a>`,next:next?`<a class="btn" href="#${next.id}">Next challenge: ${esc(next.t)}</a>`:'<a class="btn" href="#practice">That was the last one. Back to the list</a>'}});
+}
+
 let filter='';
 function modules(){
   $('filters').innerHTML=[{k:'',n:'All 40'},...KINDS].map(k=>`<button data-filter="${k.k}" aria-pressed="${k.k===filter}">${esc(k.n)}</button>`).join('');
@@ -226,14 +280,14 @@ function colour(src){
 function lesson(l){
   const i=LESSONS.indexOf(l), prev=LESSONS[i-1], next=LESSONS[i+1], files=Object.entries(SKETCHES[l.s]);
   const plug=l.uno?`<b>${esc(l.mod)}</b>, with a jumper-to-Grove cable: ${l.uno.map(w=>`${w[0].toLowerCase()} to <b>${w[1]}</b>`).join(', ')}`:l.lv==='uno'?'Only the Uno’s USB cable':l.left||l.right?[l.left&&`<b>${esc(l.left)}</b> into the <b>left</b> port`,l.right&&`<b>${esc(l.right)}</b> into the <b>right</b> port`].filter(Boolean).join(', and '):l.card?'A microSD card into the slot on the side':'Nothing. It’s all inside the board';
-  $('lesson').innerHTML=`<section class="band blue"><div class="in"><p>${l.lv==='uno'?label(l)+(l.fun?', fun project':''):`Level ${l.lv}, ${label(l).toLowerCase()}`}</p><h1>${esc(l.t)}</h1><p>${l.idea}</p></div></section>
+  $('lesson').innerHTML=`<section class="band blue"><div class="in"><p>${l.lv==='uno'?label(l)+(l.fun?', fun project':''):`Level ${l.lv}, ${label(l).toLowerCase()}`}</p><h1>${esc(l.t)}</h1><p>${l.idea}</p>${simOk(l)?`<div><a class="btn" href="#sim-${l.id}">Run it in the simulator</a></div>`:`<p>This one needs ${l.wifi?'real Wi-Fi':'the real chip'}, so it isn’t in the simulator.</p>`}</div></section>
   <section class="band"><div class="in lesson">
    <div>
     ${l.lv==='uno'?unoBoard(l.mod,l.uno||[]):board(l.left||'',l.right||'',[l.t,l.fun?'Fun project':'Level '+l.lv])}
     <div><h3>Plug in</h3><p>${plug}.</p>${l.lib?`<p style="margin-top:8px">Install: ${l.lib.map(x=>`<code>${esc(x)}</code>`).join(', ')}</p>`:''}${l.wifi?'<p style="margin-top:8px">Type your Wi-Fi name and password into <code>arduino_secrets.h</code> on your own PC.</p>':''}</div>
     <div><h3>What you should see</h3><p>${l.see}</p></div>
     ${l.trap?`<div><h3>If it goes wrong</h3><p>${l.trap}</p></div>`:''}
-    ${l.go?`<div><h3>Now change it</h3><ol>${l.go.map(g=>`<li>${g}</li>`).join('')}</ol></div>`:''}
+    ${l.go?`<div><h3>Now change it</h3><ol>${l.go.map(g=>`<li>${g}</li>`).join('')}</ol>${DRILLS.filter(d=>d.after===l.id).map(d=>`<p style="margin-top:12px"><a href="#${d.id}">Practice challenge: ${esc(d.t)}</a>${solved(d)?' (solved)':''}</p>`).join('')}</div>`:''}
     ${l.q?`<div><h3>Check yourself</h3><p>${l.q}</p><details><summary>Show the answer</summary><p>${l.a}</p></details></div>`:''}
     <div><h3>${l.cap?'Mastery checklist':'Tick it off'}</h3><div class="ticks">${ticksOf(l).map((t,n)=>`<label><input type="checkbox" id="t-${l.id}-${n}" data-tick="${l.id}.${n}" ${done[l.id+'.'+n]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div></div>
    </div>
@@ -244,9 +298,9 @@ function lesson(l){
 }
 
 function route(){
-  const id=location.hash.slice(1), l=LESSONS.find(x=>x.id===id);
-  $('home').hidden=!!l; $('lesson').hidden=!l;
-  if(l){lesson(l);scrollTo(0,0)}else{progress();const s=id&&$(id);s&&id!=='top'?s.scrollIntoView():scrollTo(0,0)}
+  const id=location.hash.slice(1), l=LESSONS.find(x=>x.id===id), d=DRILLS.find(x=>x.id===id), s=LESSONS.find(x=>'sim-'+x.id===id&&simOk(x));
+  $('home').hidden=!!(l||d||s); $('lesson').hidden=!l; $('sim').hidden=!(d||s); SimPage.close();
+  if(d||s){simulate(s,d);scrollTo(0,0)}else if(l){lesson(l);scrollTo(0,0)}else{progress();practice();const s=id&&$(id);s&&id!=='top'?s.scrollIntoView():scrollTo(0,0)}
 }
 
 async function copy(text,b){
@@ -263,7 +317,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{const t=e.target.dataset.tick;if(t){if(e.target.checked)done[t]=1;else delete done[t];save()}});
 addEventListener('hashchange',route);
-hero();modules();progress();route();
+SimPage.events($('sim'));hero();modules();route();
+{const y=scrollY,h=location.hash;document.fonts?.ready.then(()=>{if(h&&location.hash===h&&Math.abs(scrollY-y)<200&&!$('home').hidden)$(h.slice(1))?.scrollIntoView()})}   // the fonts moved things
 }
 </script>
 </body>
