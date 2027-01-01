@@ -1,2 +1,26 @@
-# arduino
-arduino
+# Arduino mastery: Wio Terminal, Uno and Grove kit
+
+Open [course/index.html](course/index.html) in your browser and start at "Set up once".
+
+| Folder | What's inside |
+| --- | --- |
+| `sketches/L01` to `L22` | The main lessons, for the Wio Terminal |
+| `sketches/U1` to `U5` | The Uno side trip, after level 3 |
+| `sketches/P1` to `P8` | Fun projects |
+| `sketches/C1_DeskStation` | The capstone: a working starter for you to grow |
+| `course/` | The course page |
+
+Each sketch says at the top which board to use, what to plug in and which library to install.
+
+## Wi-Fi password
+
+Lessons 20 to 22 read your Wi-Fi details from a file called `arduino_secrets.h` in the sketch folder. Git ignores that file, so it is never uploaded. On a fresh copy, create it yourself:
+
+```cpp
+#define WIFI_NAME     "your-wifi-name"
+#define WIFI_PASSWORD "your-wifi-password"
+```
+
+## Changing a sketch
+
+To show your changed sketch on the page, run `node course/build.mjs`.

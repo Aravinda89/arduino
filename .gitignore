@@ -1,0 +1,5 @@
+# Your real Wi-Fi name and password live here. Never upload them.
+arduino_secrets.h
+
+# Local tool settings
+.claude/

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arduino mastery course</title>
+<meta name="claude:search" content="A hands-on Arduino course for the Seeed Wio Terminal, the 40-module Grove Creator Kit and an Arduino Uno. Five levels and a Uno side trip with 26 short lessons, 9 fun projects and a capstone, each with wiring, code to copy, challenges and a check question. Ticks stay in the browser. Blue and white with yellow accents and a drawing of the board. Also: Arduino tutorial, electronics for beginners, maker course.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11161b);--ink:light-dark(#14202b,#e8edf1);--soft:light-dark(#eaf2f9,#1b242d);--line:light-dark(#c9d8e6,#33414e);--dim:light-dark(#4a5b6a,#a5b3bf);--blue:light-dark(#0b5fa5,#0a4677);--link:light-dark(#0b5fa5,#7cc0f5);--wire:#ffd400;--bad:light-dark(#b3261e,#ff9a8f);--code:light-dark(#0f2538,#0a1118)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:22px}
+p{margin:0;max-width:68ch}a{color:var(--link)}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;overflow-wrap:anywhere}
+button,.btn{font:600 17px/1.2 Barlow,sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn{background:var(--wire);color:#14202b;border-color:var(--wire)}
+:focus-visible{outline:3px solid var(--wire);outline-offset:2px}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto;display:grid;gap:24px}
+.blue{background:var(--blue);color:#fff}.soft{background:var(--soft)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{max-width:1180px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:0 max(0px,16px)}
+nav a{flex:none;padding:12px;min-height:44px;text-decoration:none;font-weight:600;color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px 48px;align-items:center}
+.hero>div{display:grid;gap:18px}.hero svg{width:100%;height:auto;display:block}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kinds button{justify-content:space-between;text-align:left;gap:8px;border-color:#ffffff70}
+.kinds button[aria-pressed=true]{background:var(--wire);color:#14202b;border-color:var(--wire)}
+.kinds b{font-size:24px;font-family:"Barlow Semi Condensed"}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px}
+.three h3{margin-bottom:6px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:18px;max-width:80ch}
+ol.steps li{counter-increment:s;padding-left:52px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center}
+.copyline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.copyline code{background:var(--code);color:#e8f2fa;padding:9px 12px;border-radius:6px}
+.level{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px 40px;padding-block:26px;border-top:2px solid var(--line)}
+.level p{color:var(--dim);margin-top:6px}
+.rows a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;min-height:50px;padding:8px 12px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}
+.rows a:hover{background:var(--soft)}.rows small{display:block;color:var(--dim);font-size:14px;font-weight:400}
+.fun{background:light-dark(#fff6c2,#3a3410)}
+.dots{display:flex;gap:5px}.dots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--link)}.dots i.on{background:var(--link)}
+.bar{height:12px;border-radius:6px;background:#ffffff38;overflow:hidden}.bar i{display:block;height:100%;background:var(--wire)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}.filters button{border:1px solid var(--line);padding:8px 14px}.filters button[aria-pressed=true]{background:var(--blue);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:600}
+.warn{color:var(--bad);font-weight:600}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}details p{margin-top:8px}
+.lesson{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 44px;align-items:start}
+.lesson>div{display:grid;gap:22px}.lesson svg{width:100%;height:auto;max-width:520px}
+.lesson ul,.lesson ol{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.file{border-radius:10px;overflow:hidden;background:var(--code);color:#e8f2fa}
+.file header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 8px 6px 16px;border-bottom:1px solid #ffffff22;font:600 14px "JetBrains Mono",monospace}
+.file button{min-height:44px;font-size:15px;border:0;color:var(--wire)}
+pre{margin:0;padding:16px;overflow-x:auto;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace}
+pre .c{color:#8fb0c9}pre .k{color:#7cd0ff}pre .s{color:#b9e58a}pre .n{color:#ffd76a}
+.ticks{display:grid;gap:4px}.ticks label{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:500;cursor:pointer}
+.ticks input{width:24px;height:24px;flex:none;accent-color:#0b5fa5}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:860px){.hero,.lesson,.level{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:600}.kinds button{padding:8px 10px;font-size:16px}}
+</style>
+</head>
+<body>
+<nav aria-label="Course"><div class="scroll"><a href="#top">Home</a><a href="#setup">Set up</a><a href="#path">Lessons</a><a href="#modules">Your 40 modules</a><a href="#stuck">Stuck?</a></div></nav>
+
+<main id="home">
+<section class="band blue" id="top"><div class="in hero">
+ <div>
+  <h1>Master Arduino with your Wio Terminal, Uno and Grove kit</h1>
+  <p>Your kit has 40 modules but only six kinds. Learn the six and you can use them all. Tap a kind to see how it connects.</p>
+  <div class="kinds" id="kinds"></div>
+  <div><div class="bar" role="img" id="bar"><i></i></div><p id="barText" style="margin-top:6px"></p></div>
+  <div><a class="btn" id="resume" href="#l1">Start lesson 1</a></div>
+ </div>
+ <div id="heroBoard"></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Three passes make it stick</h2>
+ <div class="three">
+  <div><h3>Run it</h3><p>Plug in, upload, watch it work. Then read the code line by line and say out loud what each line does.</p></div>
+  <div><h3>Change it</h3><p>Do the challenges. You learn most when it breaks and you find out why. Change one thing at a time.</p></div>
+  <div><h3>Rebuild it</h3><p>Next day, open an empty sketch and write it again without looking. Stuck? Peek, close, carry on. When you can do this, you own it.</p></div>
+ </div>
+ <p>Two or three lessons a week is plenty. Don’t start the next level until the last one is rebuilt from memory.</p>
+</div></section>
+
+<section class="band soft" id="setup"><div class="in">
+ <h2>Set up once</h2>
+ <ol class="steps">
+  <li><h3>Install the Arduino IDE</h3><p>Get version 2 from <a href="https://www.arduino.cc/en/software">arduino.cc/en/software</a>.</p></li>
+  <li><h3>Add the Wio Terminal</h3><p>Open File → Preferences and paste this into “Additional boards manager URLs”:</p>
+   <div class="copyline"><code id="url">https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json</code><button data-copy="url">Copy</button></div>
+   <p style="margin-top:8px">Then open Tools → Board → Boards Manager, search “Wio Terminal” and install <b>Seeed SAMD Boards</b>. It’s a big download, about 250 MB.</p></li>
+  <li><h3>Plug in and choose</h3><p>Connect the USB-C cable and switch the board on. Choose Tools → Board → Seeeduino Wio Terminal, then the new port under Tools → Port. Open lesson 1.</p></li>
+  <li><h3>Add libraries when a lesson asks</h3><p>Tools → Manage Libraries, type the exact name, install, and say yes to “install all dependencies”.</p></li>
+  <li><h3>When you reach the Uno</h3><p>Plug it in and choose Tools → Board → Arduino Uno. If it isn’t in the list, install “Arduino AVR Boards” in the Boards Manager. Switch back when you return to the Wio Terminal.</p></li>
+  <li><h3>Before level 5 only: update the Wi-Fi chip</h3><p>Seeed says to do this before using Wi-Fi. Follow the steps for its <a href="https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/">flash tool</a>: first <code>erase</code>, then <code>flash</code>. Don’t unplug it halfway.</p></li>
+ </ol>
+ <details><summary>The IDE can’t save or create a folder (Windows)</summary><p>Windows ransomware protection may be guarding your Documents folder. The simple way round is to keep sketches elsewhere: make a folder such as <code>C:\Arduino</code>, and choose it under File → Preferences → Sketchbook location.</p></details>
+ <h3>Three rules that keep your boards safe</h3>
+ <div class="three" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+  <p><b>Never wire the Uno to the Wio Terminal.</b> The Uno’s signals are 5 V and can kill it. Each board gets its own modules and its own USB cable.</p>
+  <p><b>On the Wio Terminal, use only the two Grove ports.</b> They supply 3.3 V, which is what the board can take. The pins on the back also carry 5 V, and 5 V on a signal pin can kill the chip.</p>
+  <p><b>Never connect motors or mains power.</b> A signal pin can only drive something tiny, like an LED. The relay is for low-voltage circuits only.</p>
+ </div>
+</div></section>
+
+<section class="band" id="path"><div class="in"><h2>From first blink to finished product</h2><p>Each lesson has three dots, one for each pass. Yellow rows are fun projects, made from what you just learned.</p><div id="levels"></div></div></section>
+
+<section class="band soft" id="modules"><div class="in"><h2>What to do with every module</h2>
+ <p>Ten of these want about 5 V, so use them on the Uno. On the Wio Terminal’s 3.3 V ports they can’t do any harm, but they may be weak or not respond.</p>
+ <div class="filters" id="filters"></div>
+ <table class="stack"><thead><tr><th>Module</th><th>Kind</th><th>Board</th><th>Use it in</th></tr></thead><tbody id="mods"></tbody></table>
+</div></section>
+
+<section class="band" id="stuck"><div class="in"><h2>Stuck? Do these in order</h2>
+ <ol class="steps">
+  <li><p><b>Read the first red line</b>, not the last. It names the file and line number. The mistake is often one line above.</p></li>
+  <li><p><b>Unplug everything and upload lesson 1.</b> If it blinks, your board, cable and PC are fine.</p></li>
+  <li><p><b>Print the raw value.</b> Put <code>Serial.println(value)</code> right after you read the sensor. Now you know if the problem is the sensor or your logic.</p></li>
+  <li><p><b>Swap one thing:</b> the cable, then the port, then the module.</p></li>
+  <li><p><b>Cut the code in half.</b> Comment out parts until it works. The bug is in the last part you removed.</p></li>
+ </ol>
+ <div>
+ <details><summary>“No such file or directory: DHT.h”, or another .h file</summary><p>That library isn’t installed. The lesson lists its exact name.</p></details>
+ <details><summary>“Multiple libraries were found for TFT_eSPI.h”</summary><p>Delete TFT_eSPI from your Arduino <code>libraries</code> folder. The board package already has the right version.</p></details>
+ <details><summary>No port, or the upload fails</summary><p>Slide the power switch down twice, quickly, until the blue LED fades in and out. Choose the port again and upload. Some USB-C cables only charge, so try another one.</p></details>
+ <details><summary>The screen is frozen</summary><p>Look for a loop that waits forever, or a list written past its end. Add a <code>Serial.println</code> before and after the part you suspect.</p></details>
+ </div>
+</div></section>
+
+<section class="band blue"><div class="in"><h2>After the capstone</h2>
+ <div class="three"><div><h3>Go deeper</h3><p>Run tasks side by side with FreeRTOS, and learn to read a chip’s datasheet instead of using its library.</p></div><div><h3>Go smarter</h3><p>Train a tiny AI model to recognise gestures with the motion sensor. Search for “TinyML Wio Terminal”.</p></div><div><h3>Go permanent</h3><p>Design a circuit board in KiCad and a case to hold it. Then build something for a person who needs it.</p></div></div>
+</div></section>
+</main>
+
+<main id="lesson" hidden></main>
+
+<script src="sketches.js"></script>
+<script src="lessons.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), KEY='wio-course-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let done={}; try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch{}};
+const ticksOf=l=>l.ticks||(l.fun?['I built it and played with it','I made it my own']:['I ran it and can explain every line','I changed it: all three challenges','I rebuilt it from an empty sketch, without looking']);
+const got=l=>ticksOf(l).filter((_,i)=>done[l.id+'.'+i]).length;
+const full=l=>got(l)===ticksOf(l).length;
+const label=l=>l.uno||l.lv==='uno'?'Uno '+l.id.slice(1):l.cap?'Capstone':(l.fun?'Fun project ':'Lesson ')+l.id.slice(1);
+
+// The board, drawn from the front. left/right are module names or ''.
+function board(left,right,lines){
+  const cable=(x,to)=>['#ffd400','#ffffff','#e5322d','#1b1b1b'].map((c,i)=>`<path d="M${x+i*9} 318 C${x+i*9} 360 ${to+i*9} 340 ${to+i*9} 378" fill="none" stroke="#0007" stroke-width="7"/><path d="M${x+i*9} 318 C${x+i*9} 360 ${to+i*9} 340 ${to+i*9} 378" fill="none" stroke="${c}" stroke-width="5"/>`).join('');
+  const mod=(x,n)=>`<rect x="${x+4}" y="380" width="236" height="62" rx="9" fill="#0004"/><rect x="${x}" y="376" width="236" height="62" rx="9" fill="#1f86d8" stroke="#bfe0fa" stroke-width="2"/><circle cx="${x+14}" cy="390" r="5" fill="#0b3f6e"/><circle cx="${x+222}" cy="390" r="5" fill="#0b3f6e"/><text x="${x+118}" y="415" text-anchor="middle" fill="#fff" font-size="${n.length>22?15:18}" font-weight="600">${esc(n)}</text>`;
+  const port=(x,on)=>`<rect x="${x}" y="296" width="58" height="26" rx="4" fill="${on?'#ffd400':'#fff'}" stroke="#8a949c" stroke-width="2"/>${[0,1,2,3].map(i=>`<rect x="${x+13+i*9}" y="306" width="4" height="12" fill="#68747d"/>`).join('')}`;
+  return `<svg viewBox="0 0 560 450" role="img" aria-label="Wio Terminal from the front. Left port: ${esc(left||'empty')}. Right port: ${esc(right||'empty')}." font-family="Barlow,sans-serif">
+  <rect x="62" y="30" width="444" height="290" rx="24" fill="#0003"/>
+  ${[110,176,242].map(x=>`<rect x="${x}" y="12" width="44" height="18" rx="5" fill="#8d99a3"/>`).join('')}
+  <rect x="56" y="22" width="444" height="288" rx="24" fill="#f3f5f6"/><path d="M80 22h396a24 24 0 0 1 24 24v6a24 24 0 0 0-24-24H80a24 24 0 0 0-24 24v-6a24 24 0 0 1 24-24" fill="#fff"/>
+  <rect x="78" y="44" width="340" height="236" rx="8" fill="#0c141b"/>
+  <text x="98" y="92" fill="#ffd400" font-size="25" font-weight="700" font-family="Barlow Semi Condensed,Barlow,sans-serif">${esc(lines[0])}</text>
+  ${lines.slice(1).map((t,i)=>`<text x="98" y="${130+i*30}" fill="${i?'#cfe3f2':'#fff'}" font-size="${i?18:19}" ${i?'':'font-family="JetBrains Mono,monospace"'}>${esc(t)}</text>`).join('')}
+  <circle cx="459" cy="246" r="29" fill="#d4dadf"/><circle cx="459" cy="246" r="20" fill="#1677c9"/><circle cx="455" cy="241" r="8" fill="#55a8ea"/>
+  ${left?cable(135,105):''}${right?cable(385,415):''}
+  ${port(122,left)}${port(372,right)}<rect x="255" y="300" width="46" height="18" rx="9" fill="#5d6972"/>
+  ${left?mod(14,left):`<text x="151" y="348" text-anchor="middle" fill="currentColor" font-size="17">Left port: I2C</text>`}
+  ${right?mod(310,right):`<text x="401" y="348" text-anchor="middle" fill="currentColor" font-size="17">Right port: D0, D1</text>`}
+  </svg>`;
+}
+
+// The Uno R3 from above, with the jumper wires of one module.
+function unoBoard(mod,wires){
+  const top=['SCL','SDA','AREF','GND ','13','12','11','10','9','8','','7','6','5','4','3','2','1','0'],low=['','IOREF','RST','3.3V','5V','GND','GND  ','VIN','','A0','A1','A2','A3','A4','A5'];
+  const at=p=>{let i=top.indexOf(p);if(i>=0)return[176+i*15.5,48];i=low.indexOf(p);return[240+i*15.5,252]}, css={Yellow:'#ffd400',White:'#ffffff',Red:'#e5322d',Black:'#1b1b1b'};
+  const line=(w,i)=>{const[x,y]=at(w[1]),e=262+i*12;return[7,4].map((n,j)=>`<path d="M${x} ${y} C${x} ${y<100?190:330} ${e} ${y<100?280:320} ${e} 378" fill="none" stroke="${j?css[w[0]]:'#0007'}" stroke-width="${n+j}"/>`).join('')};
+  const row=(a,x0,y)=>a.map((p,i)=>p?`<rect x="${x0+i*15.5-6}" y="${y-6}" width="12" height="12" rx="1" fill="#15191c"/><rect x="${x0+i*15.5-2.5}" y="${y-2.5}" width="5" height="5" fill="#59646c"/>`:'').join('');
+  return `<svg viewBox="0 0 560 450" role="img" aria-label="Arduino Uno from above. ${mod?esc(mod)+': '+wires.map(w=>w[0]+' to '+w[1]).join(', '):'Nothing plugged in'}." font-family="Barlow,sans-serif">
+  <rect x="64" y="34" width="434" height="244" rx="14" fill="#0003"/><path d="M72 26h408l12 12v196l-12 14v10a12 12 0 0 1-12 12H72a12 12 0 0 1-12-12V38a12 12 0 0 1 12-12" fill="#00878f"/>
+  <rect x="30" y="62" width="92" height="66" rx="4" fill="#c3cbd1"/><rect x="30" y="62" width="92" height="14" rx="4" fill="#e3e8eb"/><rect x="44" y="206" width="78" height="48" rx="5" fill="#1b2023"/>
+  <rect x="262" y="186" width="196" height="36" rx="3" fill="#1b2023"/><circle cx="274" cy="204" r="4" fill="#48525a"/><text x="150" y="150" fill="#fff" font-size="34" font-weight="700" font-family="Barlow Semi Condensed,Barlow,sans-serif">UNO</text>
+  ${row(top,176,48)}${row(low,240,252)}${wires.map(line).join('')}
+  ${wires.map((w,i)=>{const[x,y]=at(w[1]);return`<text x="${x}" y="${y<100?76+(i%2)*17:238-(i%2)*0}" text-anchor="middle" fill="#fff" stroke="#00656b" stroke-width="4" paint-order="stroke" font-size="14" font-weight="600" ${y<100?'':`dx="${w[1]==='5V'?-5:w[1]==='GND'?7:w[1]==='A0'||w[1]==='A4'?-3:3}"`}>${w[1]}</text>`}).join('')}
+  ${mod?`<rect x="162" y="376" width="236" height="62" rx="9" fill="#1f86d8" stroke="#bfe0fa" stroke-width="2"/><text x="280" y="415" text-anchor="middle" fill="#fff" font-size="18" font-weight="600">${esc(mod)}</text>`:''}
+  </svg>`;
+}
+
+const ofKind=k=>MODULES.filter(m=>m[1]===k);
+let kind=KINDS[3];
+function hero(){
+  $('kinds').innerHTML=KINDS.map(k=>`<button data-kind="${k.k}" aria-pressed="${k===kind}"><span>${esc(k.n)}</span><b>${ofKind(k.k).length}</b></button>`).join('');
+  const names=ofKind(kind.k).map(m=>m[0]), rows=[]; let row='';
+  for(const n of names){ if((row+n).length>32){rows.push(row);row=''} row+=(row?', ':'')+n; } rows.push(row);
+  const mod=kind.n==='Yes/no sensors'?'Yes/no sensor':kind.n.replace(/s$/,'');
+  $('heroBoard').innerHTML=board(kind.side==='left'?mod:'',kind.side==='right'?mod:'',[kind.say,kind.call,...(rows.length>4?[...rows.slice(0,3),rows[3]+' …']:rows)]);
+}
+
+function progress(){
+  const total=LESSONS.reduce((n,l)=>n+ticksOf(l).length,0), have=LESSONS.reduce((n,l)=>n+got(l),0), next=LESSONS.find(l=>!full(l));
+  $('bar').firstElementChild.style.width=have/total*100+'%'; $('bar').setAttribute('aria-label',`${have} of ${total} steps done`);
+  $('barText').textContent=have?`${have} of ${total} steps done, saved in this browser`:`${total} steps to mastery. Your ticks are saved in this browser.`;
+  $('resume').href='#'+(next||LESSONS[0]).id;
+  $('resume').textContent=!next?'All done. Look back at lesson 1':(have?'Continue: ':'Start: ')+label(next).toLowerCase()+(next.cap?'':', '+next.t.toLowerCase());
+  $('levels').innerHTML=LEVELS.map(v=>`<div class="level"><div><h3>${v.n==='uno'?'':`Level ${v.n}: `}${esc(v.t)}</h3><p>${esc(v.d)}</p></div><div class="rows">${LESSONS.filter(l=>l.lv===v.n).map(l=>{
+    const need=[l.mod&&l.mod+' on the Uno',l.left,l.right,l.card&&'microSD card',l.wifi&&'Wi-Fi'].filter(Boolean).join(' + ')||(l.lv==='uno'?'Uno only':'No modules');
+    return `<a href="#${l.id}" class="${l.fun||l.cap?'fun':''}"><span>${l.cap?'':l.fun?'Fun: ':(l.lv==='uno'?label(l):l.id.slice(1))+'. '}${esc(l.t)}<small>${esc(need)}</small></span><span class="dots" role="img" aria-label="${got(l)} of ${ticksOf(l).length} done">${ticksOf(l).map((_,i)=>`<i class="${done[l.id+'.'+i]?'on':''}"></i>`).join('')}</span></a>`}).join('')}</div></div>`).join('');
+}
+
+let filter='';
+function modules(){
+  $('filters').innerHTML=[{k:'',n:'All 40'},...KINDS].map(k=>`<button data-filter="${k.k}" aria-pressed="${k.k===filter}">${esc(k.n)}</button>`).join('');
+  $('mods').innerHTML=MODULES.filter(m=>!filter||m[1]===filter).map(m=>`<tr><td>${esc(m[0])}</td><td>${esc(KINDS.find(k=>k.k===m[1]).n)}</td><td>${m[2]===1?'Either':m[2]===0?'<b>Uno</b>':'Try either: voltage not confirmed'}</td><td>${esc(m[3])}</td></tr>`).join('');
+}
+
+function colour(src){
+  return src.replace(/(\/\/[^\n]*)|(R"HTML\([\s\S]*?\)HTML"|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(void|int|bool|float|long|unsigned|const|char|byte|struct|class|enum|return|if|else|for|while|do|switch|case|break|default|true|false|volatile|static|public|private|explicit|uint8_t|uint16_t|uint32_t)\b|(#\w+|\b\d[\w.]*)|[&<>]/g,
+    (m,c,s,k,n)=>c?`<span class="c">${esc(c)}</span>`:s?`<span class="s">${esc(s)}</span>`:k?`<span class="k">${k}</span>`:n?`<span class="n">${n}</span>`:esc(m));
+}
+
+function lesson(l){
+  const i=LESSONS.indexOf(l), prev=LESSONS[i-1], next=LESSONS[i+1], files=Object.entries(SKETCHES[l.s]);
+  const plug=l.uno?`<b>${esc(l.mod)}</b>, with a jumper-to-Grove cable: ${l.uno.map(w=>`${w[0].toLowerCase()} to <b>${w[1]}</b>`).join(', ')}`:l.lv==='uno'?'Only the Uno’s USB cable':l.left||l.right?[l.left&&`<b>${esc(l.left)}</b> into the <b>left</b> port`,l.right&&`<b>${esc(l.right)}</b> into the <b>right</b> port`].filter(Boolean).join(', and '):l.card?'A microSD card into the slot on the side':'Nothing. It’s all inside the board';
+  $('lesson').innerHTML=`<section class="band blue"><div class="in"><p>${l.lv==='uno'?label(l)+(l.fun?', fun project':''):`Level ${l.lv}, ${label(l).toLowerCase()}`}</p><h1>${esc(l.t)}</h1><p>${l.idea}</p></div></section>
+  <section class="band"><div class="in lesson">
+   <div>
+    ${l.lv==='uno'?unoBoard(l.mod,l.uno||[]):board(l.left||'',l.right||'',[l.t,l.fun?'Fun project':'Level '+l.lv])}
+    <div><h3>Plug in</h3><p>${plug}.</p>${l.lib?`<p style="margin-top:8px">Install: ${l.lib.map(x=>`<code>${esc(x)}</code>`).join(', ')}</p>`:''}${l.wifi?'<p style="margin-top:8px">Type your Wi-Fi name and password into <code>arduino_secrets.h</code> on your own PC.</p>':''}</div>
+    <div><h3>What you should see</h3><p>${l.see}</p></div>
+    ${l.trap?`<div><h3>If it goes wrong</h3><p>${l.trap}</p></div>`:''}
+    ${l.go?`<div><h3>Now change it</h3><ol>${l.go.map(g=>`<li>${g}</li>`).join('')}</ol></div>`:''}
+    ${l.q?`<div><h3>Check yourself</h3><p>${l.q}</p><details><summary>Show the answer</summary><p>${l.a}</p></details></div>`:''}
+    <div><h3>${l.cap?'Mastery checklist':'Tick it off'}</h3><div class="ticks">${ticksOf(l).map((t,n)=>`<label><input type="checkbox" id="t-${l.id}-${n}" data-tick="${l.id}.${n}" ${done[l.id+'.'+n]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div></div>
+   </div>
+   <div>${files.map(([n,src],f)=>`<div class="file"><header><span>${esc(n)}</span><button data-code="${f}">Copy</button></header><pre tabindex="0"><code>${colour(src)}</code></pre></div>`).join('')}
+    <p>Also on your PC: <code>sketches\\${esc(l.s)}</code></p></div>
+  </div></section>
+  <section class="band soft"><div class="in pn">${prev?`<a class="btn" style="background:none;color:var(--ink);border-color:var(--line)" href="#${prev.id}">Back: ${esc(prev.t)}</a>`:'<span></span>'}${next?`<a class="btn" href="#${next.id}">Next: ${esc(next.t)}</a>`:'<a class="btn" href="#path">All lessons</a>'}</div></section>`;
+}
+
+function route(){
+  const id=location.hash.slice(1), l=LESSONS.find(x=>x.id===id);
+  $('home').hidden=!!l; $('lesson').hidden=!l;
+  if(l){lesson(l);scrollTo(0,0)}else{progress();const s=id&&$(id);s&&id!=='top'?s.scrollIntoView():scrollTo(0,0)}
+}
+
+async function copy(text,b){
+  try{await navigator.clipboard.writeText(text);b.textContent='Copied'}
+  catch{b.textContent='Select and copy by hand'}
+  setTimeout(()=>b.textContent='Copy',1800);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return; const d=b.dataset;
+  if(d.kind){kind=KINDS.find(k=>k.k===d.kind);hero();document.querySelector(`[data-kind=${d.kind}]`).focus()}
+  else if('filter' in d){filter=d.filter;modules();document.querySelector(`[data-filter="${filter}"]`).focus()}
+  else if(d.copy)copy($(d.copy).textContent,b);
+  else if(d.code)copy(Object.values(SKETCHES[LESSONS.find(x=>'#'+x.id===location.hash).s])[d.code],b);
+});
+document.addEventListener('change',e=>{const t=e.target.dataset.tick;if(t){if(e.target.checked)done[t]=1;else delete done[t];save()}});
+addEventListener('hashchange',route);
+hero();modules();progress();route();
+}
+</script>
+</body>
+</html>
