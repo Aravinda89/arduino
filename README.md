@@ -1,6 +1,8 @@
 # Arduino mastery: Wio Terminal, Uno and Grove kit
 
-Open [course/index.html](course/index.html) in your browser and start at "Set up once".
+**[Open the course](https://aravinda89.github.io/arduino/course/)** and start at "Set up once".
+
+No internet? Download the repo and open `course/index.html` in your browser.
 
 | Folder | What's inside |
 | --- | --- |
